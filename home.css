@@ -862,6 +862,12 @@ body.home-page {
   gap: 5px;
 }
 
+.device-links-pc {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
 .device-links .text-link[aria-disabled="true"],
 .download-status {
   color: var(--home-muted);

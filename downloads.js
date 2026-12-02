@@ -14,7 +14,7 @@ async function loadDownloadLinks() {
     const version = release?.platformVersions?.[platform] ?? release?.version;
     if (typeof version !== 'string' || !/^\d{4}\.\d{2}\.\d{2}$/.test(version)) continue;
     const path = release?.downloads?.[platform];
-    if (path !== `/${platform}/zhibeifw-${version}${packageSuffixes[platform]}`) continue;
+    if (path !== `/zhibeifw-${version}${packageSuffixes[platform]}`) continue;
     link.href = downloadOrigin + path;
     link.removeAttribute('aria-disabled');
   }

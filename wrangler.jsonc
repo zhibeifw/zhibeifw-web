@@ -1,0 +1,9 @@
+{
+  "name": "zhibeifw-web",
+  "compatibility_date": "2026-11-28",
+  "build": { "command": "sh tools/build-site.sh" },
+  "assets": {
+    "directory": "./dist/site",
+    "not_found_handling": "404-page"
+  }
+}
