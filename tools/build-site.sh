@@ -10,5 +10,8 @@ trap 'rm -rf "$staging"' EXIT
 cp ./*.html ./*.css ./*.js ./*.svg ./*.jpg _redirects robots.txt site-notice.json version.json "$staging/"
 mkdir "$staging/media"
 cp media/*.webp "$staging/media/"
+if revision=$(git rev-parse --verify HEAD 2>/dev/null); then
+  printf '/*\n  X-Site-Revision: %s\n' "$revision" > "$staging/_headers"
+fi
 rm -rf "$output"
 mv "$staging" "$output"
