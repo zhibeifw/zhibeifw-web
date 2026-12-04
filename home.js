@@ -183,3 +183,27 @@ if ('IntersectionObserver' in window) {
 } else {
   updateGalleryMotion();
 }
+
+const resourceList = document.getElementById('resource-cards');
+const resourceControls = document.querySelector('.resource-controls');
+const [previousResource, nextResource] = resourceControls.querySelectorAll('button');
+
+function updateResourceControls() {
+  const travel = resourceList.scrollWidth - resourceList.clientWidth;
+  resourceControls.hidden = travel <= 1;
+  previousResource.disabled = resourceList.scrollLeft <= 1;
+  nextResource.disabled = resourceList.scrollLeft >= travel - 1;
+}
+
+function scrollResources(direction) {
+  const [first, second] = resourceList.children;
+  const step = second.offsetLeft - first.offsetLeft;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  resourceList.scrollBy({ left: step * direction, behavior: reducedMotion ? 'instant' : 'smooth' });
+}
+
+previousResource.addEventListener('click', () => scrollResources(-1));
+nextResource.addEventListener('click', () => scrollResources(1));
+resourceList.addEventListener('scroll', updateResourceControls, { passive: true });
+new ResizeObserver(updateResourceControls).observe(resourceList);
+updateResourceControls();

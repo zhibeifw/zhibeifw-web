@@ -1,6 +1,5 @@
 const downloadLinks = [...document.querySelectorAll('[data-download-platform]')];
 const downloadStatus = document.querySelector('[data-download-status]');
-const siteDomain = /^(?:www\.)?(zhibeifw\.(?:com|org|app))$/.exec(window.location.hostname)?.[1] ?? 'zhibeifw.com';
 const downloadOrigin = 'https://download.' + siteDomain;
 const packageSuffixes = { mac: '.dmg', windows: '-win-setup.exe', android: '.apk' };
 

@@ -5,7 +5,7 @@
 }
 
 .privacy-width {
-  width: min(760px, calc(100% - max(var(--privacy-gutter), env(safe-area-inset-left)) - max(var(--privacy-gutter), env(safe-area-inset-right))));
+  width: min(var(--reading-width, 760px), calc(100% - max(var(--privacy-gutter), env(safe-area-inset-left)) - max(var(--privacy-gutter), env(safe-area-inset-right))));
   margin-inline: auto;
 }
 
@@ -122,9 +122,153 @@
   border-top: 1px solid var(--site-line);
 }
 
-.privacy-footer {
-  padding-block: 25px max(26px, env(safe-area-inset-bottom));
-  background: var(--site-surface);
-  color: var(--site-muted);
-  font-size: 0.83rem;
+.policy-content {
+  --policy-title-size: 3rem;
+  --policy-title-line: 1.08349;
+  --policy-section-size: 2rem;
+  --policy-section-line: 1.21875;
+  --policy-section-tracking: .004em;
+  --policy-intro-size: 1.3125rem;
+  --policy-intro-line: 1.381;
+  --policy-intro-tracking: .011em;
+  --policy-fallback: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+  font-family: "SF Pro SC", "SF Pro Text", var(--policy-fallback);
+  font-size: 1.0625rem;
+  line-height: 1.47059;
+  color: var(--site-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.policy-content :is(h1, h2, .highlight-card) {
+  font-family: "SF Pro SC", "SF Pro Display", var(--policy-fallback);
+}
+
+.policy-content h1 {
+  font-size: var(--policy-title-size);
+  line-height: var(--policy-title-line);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.policy-content h2 {
+  font-size: var(--policy-section-size);
+  line-height: var(--policy-section-line);
+  font-weight: 600;
+  letter-spacing: var(--policy-section-tracking);
+}
+
+.policy-content .subtitle {
+  font-size: 1.17em;
+  line-height: 1.47059;
+  font-weight: 600;
+}
+
+.policy-content .highlight-card {
+  font-size: var(--policy-intro-size);
+  line-height: var(--policy-intro-line);
+  letter-spacing: var(--policy-intro-tracking);
+}
+
+@media (max-width: 1068px) {
+  .policy-content {
+    --policy-title-size: 2.5rem;
+    --policy-title-line: 1.1;
+    --policy-section-size: 1.75rem;
+    --policy-section-line: 1.25;
+    --policy-section-tracking: .007em;
+  }
+}
+
+@media (max-width: 734px) {
+  .policy-content {
+    --policy-title-size: 2rem;
+    --policy-title-line: 1.21875;
+    --policy-section-size: 1.5rem;
+    --policy-section-line: 1.29167;
+    --policy-section-tracking: .009em;
+    --policy-intro-size: 1.1875rem;
+    --policy-intro-line: 1.4211;
+    --policy-intro-tracking: .012em;
+  }
+}
+
+.contact-page {
+  --reading-width: 980px;
+}
+
+.contact-content {
+  --site-ink: #1d1d1f;
+  --contact-title-size: 4rem;
+  --contact-title-leading: 1.0625;
+  --contact-section-size: 2.5rem;
+  --contact-section-leading: 1.1;
+  --contact-section-tracking: normal;
+  --contact-fallback: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+  font-family: "SF Pro SC", "SF Pro Text", var(--contact-fallback);
+  font-size: 1.0625rem;
+  line-height: 1.47059;
+  color: var(--site-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.contact-content :is(h1, h2) {
+  font-family: "SF Pro SC", "SF Pro Display", var(--contact-fallback);
+  font-weight: 600;
+}
+
+.contact-content h1 {
+  margin-bottom: clamp(36px, 6vw, 68px);
+  font-size: var(--contact-title-size);
+  line-height: var(--contact-title-leading);
+  letter-spacing: normal;
+}
+
+.contact-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(40px, 6vw, 80px);
+  row-gap: clamp(36px, 5vw, 64px);
+}
+
+.contact-content .contact-sections > section {
+  margin: 0;
+}
+
+.contact-sections > section:nth-child(n+3) {
+  border-top: 1px solid var(--site-line);
+  padding-top: clamp(20px, 2.5vw, 32px);
+}
+
+.contact-content h2 {
+  margin-bottom: 16px;
+  font-size: var(--contact-section-size);
+  line-height: var(--contact-section-leading);
+  letter-spacing: var(--contact-section-tracking);
+}
+
+@media (max-width: 1068px) {
+  .contact-content {
+    --contact-title-size: 3rem;
+    --contact-title-leading: 1.08349;
+    --contact-section-size: 2rem;
+    --contact-section-leading: 1.125;
+    --contact-section-tracking: .004em;
+  }
+}
+
+@media (max-width: 734px) {
+  .contact-content {
+    --contact-title-size: 2.25rem;
+    --contact-title-leading: 1.1;
+    --contact-section-size: 1.75rem;
+    --contact-section-leading: 1.14286;
+    --contact-section-tracking: .007em;
+  }
+  .contact-sections { grid-template-columns: minmax(0, 1fr); }
+  .contact-sections > section:nth-child(2) {
+    border-top: 1px solid var(--site-line);
+    padding-top: 20px;
+  }
 }

@@ -6,3 +6,44 @@
   --site-link: #005caf;
   --site-line: #d8dae0;
 }
+
+.site-footer {
+  background: #f5f5f7;
+  color: #6e6e73;
+  font: 400 .75rem/1.33337 "SF Pro SC", "HanHei SC", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 20px max(22px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+}
+.site-footer-inner {
+  max-width: 980px;
+  margin-inline: auto;
+  border-top: 1px solid #d2d2d7;
+  padding-top: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+.site-footer nav { display: flex; flex-wrap: wrap; align-items: center; }
+.site-footer nav a {
+  color: #424245;
+  text-decoration: none;
+  white-space: nowrap;
+  padding-block: 5px;
+}
+.site-footer nav a + a::before {
+  content: "";
+  display: inline-block;
+  border-inline-start: 1px solid #b9b9bd;
+  height: .85em;
+  margin-inline: 10px;
+  vertical-align: -.05em;
+}
+.site-footer nav a:hover { text-decoration: underline; }
+.site-footer nav a:focus-visible { outline: 2px solid var(--site-link); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .site-footer-inner { flex-direction: column; align-items: flex-start; }
+}
