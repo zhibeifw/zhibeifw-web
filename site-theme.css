@@ -16,9 +16,20 @@
   -moz-osx-font-smoothing: grayscale;
   padding: 20px max(22px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
 }
+.site-footer-contact,
 .site-footer-inner {
   max-width: 980px;
   margin-inline: auto;
+}
+.site-footer-contact {
+  margin-block: 0 12px;
+}
+.site-footer-contact a {
+  color: var(--site-link);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.site-footer-inner {
   border-top: 1px solid #d2d2d7;
   padding-top: 12px;
   display: flex;
@@ -43,7 +54,7 @@
   vertical-align: -.05em;
 }
 .site-footer nav a:hover { text-decoration: underline; }
-.site-footer nav a:focus-visible { outline: 2px solid var(--site-link); outline-offset: 2px; }
+.site-footer a:focus-visible { outline: 2px solid var(--site-link); outline-offset: 2px; }
 @media (max-width: 600px) {
   .site-footer-inner { flex-direction: column; align-items: flex-start; }
 }
