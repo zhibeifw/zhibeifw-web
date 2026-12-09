@@ -1,8 +1,11 @@
 {
   "version": "2026.12.25",
+  "platformVersions": {
+    "windows": "2026.12.26"
+  },
   "downloads": {
     "android": "/zhibeifw-2026.12.25.apk",
     "mac": "/zhibeifw-2026.12.25.dmg",
-    "windows": "/zhibeifw-2026.12.25-win-setup.exe"
+    "windows": "/zhibeifw-2026.12.26-win-setup.exe"
   }
 }
