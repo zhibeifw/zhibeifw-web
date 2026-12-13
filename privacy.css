@@ -248,6 +248,23 @@
   letter-spacing: var(--contact-section-tracking);
 }
 
+.wechat-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  margin: 0;
+}
+
+.wechat-contacts dt { font-weight: 600; }
+.wechat-contacts dd { margin: 4px 0 0; }
+.wechat-contacts img {
+  display: block;
+  width: 144px;
+  max-width: 100%;
+  height: auto;
+  margin-top: 10px;
+}
+
 @media (max-width: 1068px) {
   .contact-content {
     --contact-title-size: 3rem;
